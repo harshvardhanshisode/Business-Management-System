@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewData["Title"] = "Customer Login";
+}
+
+<link rel="stylesheet" href="~/css/login.css" />
+
+<div class="bms-login-page">
+
+    <header class="bms-login-topbar">
+        <div class="bms-brand">
+            <div class="bms-brand-mark">B</div>
+            <div>
+                <h2 class="bms-brand-name">BMS</h2>
+                <p class="bms-brand-caption">Business Management System</p>
+            </div>
+        </div>
+        <div class="bms-top-tagline">Business made simpler.</div>
+    </header>
+
+    <main class="bms-login-card">
+        <span class="bms-login-eyebrow">CUSTOMER PORTAL</span>
+        <h1 class="bms-login-title">Welcome back</h1>
+        <p class="bms-login-subtitle">Sign in to continue to your customer account.</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="bms-login-error" role="alert">@ViewBag.Error</div>
+        }
+
+        <form asp-controller="Customer" asp-action="Login" method="post">
+
+            <div class="bms-login-field">
+                <label for="customerEmail">Email Address</label>
+                <div class="bms-login-input-wrap">
+                    <span class="bms-login-input-icon">✉</span>
+                    <input id="customerEmail"
+                           type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="username"
+                           required />
+                </div>
+            </div>
+
+            <div class="bms-login-field">
+                <label for="customerPassword">Password</label>
+                <div class="bms-login-input-wrap">
+                    <span class="bms-login-input-icon">◆</span>
+                    <input id="customerPassword"
+                           type="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required />
+                    <button type="button"
+                            class="bms-password-toggle"
+                            data-password-toggle="customerPassword"
+                            aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="bms-login-submit">
+                <span>Sign In</span>
+                <span class="bms-login-arrow">→</span>
+            </button>
+
+            <div class="bms-login-divider">NEW TO BMS?</div>
+
+            <p class="bms-login-register">
+                Don't have an account?
+                <a asp-controller="Customer" asp-action="Register">Create Account →</a>
+            </p>
+        </form>
+    </main>
+
+    <footer class="bms-login-footer">
+        <span>© 2026 BMS</span>
+        <span>Customer Access</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </footer>
+
+</div>
+
+<script>
+    document.querySelectorAll("[data-password-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const input = document.getElementById(button.dataset.passwordToggle);
+            const showPassword = input.type === "password";
+
+            input.type = showPassword ? "text" : "password";
+            button.textContent = showPassword ? "Hide" : "Show";
+            button.setAttribute(
+                "aria-label",
+                showPassword ? "Hide password" : "Show password"
+            );
+        });
+    });
+</script>

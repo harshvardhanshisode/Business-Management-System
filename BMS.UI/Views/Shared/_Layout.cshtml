@@ -1,0 +1,76 @@
+﻿
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BMS</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BMS.UI.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="main-navbar">
+            <a class="navbar-brand-custom" asp-controller="Home" asp-action="Index">
+                <span class="brand-symbol">B</span>
+                <span>BMS<small>Business Management</small></span>
+            </a>
+
+            <div class="nav-links">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <a href="/#about">About</a>
+                <a href="/#features">Features</a>
+                <a href="/#contact">Contact</a>
+            </div>
+
+            <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle light and dark theme">
+                <span id="themeIcon">☾</span>
+            </button>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong>BMS.</strong>
+                <p>Business Management System</p>
+            </div>
+            <span>© 2026 BMS. All rights reserved.</span>
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+        const root = document.documentElement;
+
+        const savedTheme = localStorage.getItem("bms-theme") || "light";
+        root.setAttribute("data-theme", savedTheme);
+        themeIcon.textContent = savedTheme === "dark" ? "☀" : "☾";
+
+        themeToggle.addEventListener("click", function () {
+            const currentTheme = root.getAttribute("data-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+            root.setAttribute("data-theme", newTheme);
+            localStorage.setItem("bms-theme", newTheme);
+            themeIcon.textContent = newTheme === "dark" ? "☀" : "☾";
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,273 @@
+﻿
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var recentOrders = ViewBag.RecentOrders;
+}
+
+<div class="admin-dashboard">
+
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <div class="admin-brand-icon">B</div>
+            <div>
+                <h4>BMS</h4>
+                <small>Business Management</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <a asp-controller="Admin" asp-action="Dashboard" class="sidebar-link active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a asp-controller="Employee" asp-action="Index" class="sidebar-link">
+            <span>♙</span> Employees
+        </a>
+
+        <a asp-controller="Customer" asp-action="Index" class="sidebar-link">
+            <span>♧</span> Customers
+        </a>
+
+        <a asp-controller="Product" asp-action="Index" class="sidebar-link">
+            <span>▣</span> Products
+        </a>
+
+        <a asp-controller="Order" asp-action="Index" class="sidebar-link">
+            <span>▤</span> Orders
+        </a>
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <a asp-controller="Admin"
+           asp-action="CreateEmployeeAccount"
+           class="sidebar-link">
+            <span>＋</span> Employee Account
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="ResetEmployeePassword"
+           class="sidebar-link">
+            <span>🔐</span> Reset Password
+        </a>
+
+        <a asp-controller="Admin" asp-action="Logout" class="sidebar-link logout-link">
+            <span>↪</span> Logout
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <div class="admin-topbar">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome back, @ViewBag.AdminEmail</p>
+            </div>
+
+            <div class="admin-top-actions">
+                <span class="admin-status">● System Active</span>
+                <button type="button" id="adminThemeToggle" class="admin-theme-btn">
+                    ◐ Theme
+                </button>
+            </div>
+        </div>
+
+        <section class="admin-welcome">
+            <div>
+                <span class="welcome-tag">BUSINESS OVERVIEW</span>
+                <h2>Manage your business smarter.</h2>
+                <p>Monitor your business operations from one place.</p>
+            </div>
+            <div class="welcome-decoration">BMS</div>
+        </section>
+
+        <section class="admin-stats-grid">
+
+            <div class="admin-stat-card">
+                <div class="stat-icon blue">♙</div>
+                <span>Total Employees</span>
+                <h2>@ViewBag.EmployeeCount</h2>
+                <small>Registered employees</small>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon cyan">♧</div>
+                <span>Total Customers</span>
+                <h2>@ViewBag.CustomerCount</h2>
+                <small>Registered customers</small>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon purple">▣</div>
+                <span>Total Products</span>
+                <h2>@ViewBag.ProductCount</h2>
+                <small>Available product records</small>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="stat-icon orange">▤</div>
+                <span>Total Orders</span>
+                <h2>@ViewBag.OrderCount</h2>
+                <small>Recorded business orders</small>
+            </div>
+
+        </section>
+
+        <section class="admin-content-grid">
+
+            <div class="admin-panel recent-orders-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h4>Recent Orders</h4>
+                        <p>Latest five orders in your system</p>
+                    </div>
+
+                    <a asp-controller="Order"
+                       asp-action="Index"
+                       class="panel-link">View All →</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Quantity</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (recentOrders != null && recentOrders.Count > 0)
+                            {
+                                foreach (var order in recentOrders)
+                                {
+                                    <tr>
+                                        <td>#@order.Id</td>
+                                        <td>@order.Quantity</td>
+                                        <td>₹@string.Format("{0:N2}", order.TotalAmount)</td>
+                                        <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                                        <td>
+                                            <span class="order-status">
+                                                @order.Status
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="empty-orders">
+                                        No orders available yet.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-panel quick-actions-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h4>Quick Actions</h4>
+                        <p>Manage your operations</p>
+                    </div>
+                </div>
+
+                <a asp-controller="Employee" asp-action="Index" class="quick-action">
+                    <span class="quick-action-icon">♙</span>
+                    <span>
+                        <strong>Manage Employees</strong>
+                        <small>View employee records</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a asp-controller="Admin" asp-action="CreateEmployeeAccount" class="quick-action">
+                    <span class="quick-action-icon">＋</span>
+                    <span>
+                        <strong>Create Employee Account</strong>
+                        <small>Provide employee login access</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a asp-controller="Admin" asp-action="ResetEmployeePassword" class="quick-action">
+                    <span class="quick-action-icon">🔐</span>
+                    <span>
+                        <strong>Reset Employee Password</strong>
+                        <small>Update employee login password</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a asp-controller="Customer" asp-action="Index" class="quick-action">
+                    <span class="quick-action-icon">♧</span>
+                    <span>
+                        <strong>Manage Customers</strong>
+                        <small>View customer records</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a asp-controller="Product" asp-action="Index" class="quick-action">
+                    <span class="quick-action-icon">▣</span>
+                    <span>
+                        <strong>Manage Products</strong>
+                        <small>Manage inventory and stock</small>
+                    </span>
+                    <b>→</b>
+                </a>
+
+                <a asp-controller="Order" asp-action="Index" class="quick-action">
+                    <span class="quick-action-icon">▤</span>
+                    <span>
+                        <strong>Manage Orders</strong>
+                        <small>Review and update orders</small>
+                    </span>
+                    <b>→</b>
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            © @DateTime.Now.Year BMS — Business Management System
+            <span>Designed for smarter business management.</span>
+        </footer>
+
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const themeButton = document.getElementById("adminThemeToggle");
+
+            if (!themeButton) return;
+
+            themeButton.addEventListener("click", function () {
+                const html = document.documentElement;
+                const currentTheme = html.getAttribute("data-theme");
+                const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+                html.setAttribute("data-theme", newTheme);
+                localStorage.setItem("bms-theme", newTheme);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,67 @@
+﻿
+@{
+    ViewData["Title"] = "Create Employee Account";
+    var employees = ViewBag.Employees;
+}
+
+<div class="container mt-5" style="max-width: 550px;">
+    <h2 class="text-center mb-4">Create Employee Account</h2>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">@ViewBag.Success</div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    <form asp-controller="Admin"
+          asp-action="CreateEmployeeAccount"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Select Employee</label>
+            <select name="employeeId" class="form-select" required>
+                <option value="">Select Employee</option>
+
+                @foreach (var employee in employees)
+                {
+                    <option value="@employee.Id">
+                        @employee.Name - @employee.Email
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Employee Email</label>
+            <input type="email"
+                   name="email"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Create Password</label>
+            <input type="password"
+                   name="password"
+                   class="form-control"
+                   minlength="8"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Create Account
+        </button>
+    </form>
+
+    <a asp-controller="Admin"
+       asp-action="Dashboard"
+       class="btn btn-secondary mt-3 w-100">
+        Back to Dashboard
+    </a>
+</div>

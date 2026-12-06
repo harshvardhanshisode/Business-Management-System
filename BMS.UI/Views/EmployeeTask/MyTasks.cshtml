@@ -1,0 +1,80 @@
+﻿@model List<BMS.DAL.Models.EmployeeTask>
+
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Assigned Tasks</h2>
+        <a asp-action="Dashboard" class="btn btn-outline-primary">Dashboard</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No tasks assigned yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Task</th>
+                        <th>Description</th>
+                        <th>Priority</th>
+                        <th>Assigned Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var task in Model)
+                    {
+                        <tr>
+                            <td>@task.Title</td>
+                            <td>@task.Description</td>
+                            <td>@task.Priority</td>
+                            <td>@task.AssignedDate.ToString("dd MMM yyyy")</td>
+                            <td>@task.DueDate?.ToString("dd MMM yyyy")</td>
+                            <td>@task.Status</td>
+                            <td>
+                                @if (task.Status != "Completed")
+                                {
+                                    <form asp-action="UpdateTaskStatus" method="post">
+                                        <input type="hidden" name="taskId" value="@task.Id" />
+
+                                        <select name="status" class="form-select mb-2">
+                                            <option value="Pending" selected="@(task.Status == "Pending")">Pending</option>
+                                            <option value="In Progress" selected="@(task.Status == "In Progress")">In Progress</option>
+                                            <option value="Completed">Completed</option>
+                                        </select>
+
+                                        <button type="submit" class="btn btn-sm btn-primary">
+                                            Update
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Completed</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

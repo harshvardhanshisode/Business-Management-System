@@ -1,0 +1,56 @@
+﻿@model BMS.DAL.Models.EmployeeTask
+
+@{
+    ViewData["Title"] = "Assign Task";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h3>Assign Task</h3>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form asp-action="Assign" method="post">
+            <div class="mb-3">
+                <label class="form-label">Task Title</label>
+                <input asp-for="Title" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Assign Employee</label>
+                <select asp-for="EmployeeId" class="form-select" required>
+                    <option value="">Select Employee</option>
+                    @foreach (var employee in ViewBag.Employees)
+                    {
+                        <option value="@employee.Id">@employee.Name - @employee.Department</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Due Date</label>
+                <input asp-for="DueDate" type="date" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Priority</label>
+                <select asp-for="Priority" class="form-select">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Assign Task</button>
+            <a asp-action="AllTasks" class="btn btn-outline-secondary">View All Tasks</a>
+        </form>
+    </div>
+</div>

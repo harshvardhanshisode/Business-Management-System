@@ -1,0 +1,59 @@
+﻿@model List<BMS.DAL.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<div class="container mt-4">
+
+    <h2>Employee Management</h2>
+
+    <table class="table table-bordered table-striped mt-3">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Salary</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var employee in Model)
+            {
+                <tr>
+                    <td>@employee.Id</td>
+                    <td>@employee.Name</td>
+                    <td>@employee.Email</td>
+                    <td>@employee.Salary</td>
+                    <td>@employee.Department</td>
+                    <td>
+    <a asp-action="Edit"
+       asp-route-id="@employee.Id"
+       class="btn btn-warning btn-sm">
+        Edit
+    </a>
+
+    <form asp-action="Delete"
+          asp-route-id="@employee.Id"
+          method="post"
+          style="display:inline;">
+
+        <button type="submit"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Are you sure you want to delete this employee?');">
+            Delete
+        </button>
+
+    </form>
+</td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+</div>

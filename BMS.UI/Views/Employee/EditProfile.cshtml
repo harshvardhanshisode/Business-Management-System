@@ -1,0 +1,53 @@
+﻿@model BMS.DAL.Models.Employee
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto" style="max-width:650px;">
+        <h2>Edit Profile</h2>
+        <p class="text-muted">Update your personal information</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form asp-action="EditProfile" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" value="@Model.Name"
+                       class="form-control" required maxlength="100" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" value="@Model.Email"
+                       class="form-control" required maxlength="150" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Department</label>
+                <input type="text" name="department" value="@Model.Department"
+                       class="form-control" required maxlength="100" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <input class="form-control"
+                       value="@Model.Salary.ToString("0.00")" readonly />
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Profile" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>

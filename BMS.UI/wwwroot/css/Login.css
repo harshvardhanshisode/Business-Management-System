@@ -1,0 +1,382 @@
+﻿
+* {
+    box-sizing: border-box;
+}
+
+.bms-login-page {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 105px 22px 85px;
+    overflow: hidden;
+    isolation: isolate;
+    color: #edf6fb;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: radial-gradient(ellipse at 50% 45%, rgba(44, 91, 119, .24), transparent 55%), #071522;
+}
+
+    .bms-login-page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image: linear-gradient(to right, rgba(190, 222, 240, .055) 1px, transparent 1px), linear-gradient(to bottom, rgba(190, 222, 240, .035) 1px, transparent 1px);
+        background-size: 76px 76px;
+        mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    }
+
+    .bms-login-page::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: min(920px, 94vw);
+        height: min(700px, 82vh);
+        border: 1px solid rgba(185, 218, 237, .09);
+        border-radius: 42px;
+        background: linear-gradient(145deg, rgba(23, 54, 75, .62), rgba(10, 31, 47, .38));
+        box-shadow: inset 0 1px rgba(255,255,255,.035), 0 35px 100px rgba(0,0,0,.18);
+    }
+
+.bms-login-topbar {
+    position: absolute;
+    top: 30px;
+    left: 5.5%;
+    right: 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.bms-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bms-brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(196, 226, 243, .25);
+    border-radius: 13px;
+    background: rgba(169, 217, 242, .12);
+    color: #b9e3f7;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.bms-brand-name {
+    margin: 0;
+    color: #f2f8fc;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.bms-brand-caption {
+    margin: 3px 0 0;
+    color: #8fa9ba;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.bms-top-tagline {
+    color: #91aebe;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.bms-login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px 40px 35px;
+    border: 1px solid rgba(195, 225, 243, .20);
+    border-radius: 25px;
+    background: rgba(22, 54, 77, .64);
+    -webkit-backdrop-filter: blur(26px);
+    backdrop-filter: blur(26px);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, .32), inset 0 1px rgba(255, 255, 255, .07);
+}
+
+.bms-login-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #a9d9f2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+}
+
+.bms-login-title {
+    margin: 0;
+    color: #f4f9fc;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(32px, 5vw, 39px);
+    font-weight: 400;
+    letter-spacing: -.8px;
+    line-height: 1.15;
+}
+
+.bms-login-subtitle {
+    margin: 12px 0 29px;
+    color: #a8bdca;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.bms-login-error {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 160, 160, .25);
+    border-radius: 11px;
+    background: rgba(125, 39, 48, .25);
+    color: #ffc4c4;
+    font-size: 12px;
+}
+
+.bms-login-field {
+    margin-bottom: 19px;
+}
+
+    .bms-login-field label {
+        display: block;
+        margin-bottom: 9px;
+        color: #d5e5ee;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+.bms-login-input-wrap {
+    height: 53px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 14px;
+    border: 1px solid rgba(186, 216, 235, .20);
+    border-radius: 12px;
+    background: rgba(5, 23, 36, .34);
+    transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+    .bms-login-input-wrap:focus-within {
+        border-color: rgba(169, 217, 242, .75);
+        background: rgba(5, 23, 36, .52);
+        box-shadow: 0 0 0 3px rgba(169, 217, 242, .09);
+    }
+
+.bms-login-input-icon {
+    flex: 0 0 auto;
+    color: #91b5c9;
+    font-size: 15px;
+}
+
+.bms-login-input-wrap input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent !important;
+    color: #f2f8fc !important;
+    font: inherit;
+    font-size: 13px;
+    box-shadow: none !important;
+    -webkit-text-fill-color: #f2f8fc !important;
+}
+
+    .bms-login-input-wrap input::placeholder {
+        color: #7894a6;
+        opacity: 1;
+    }
+
+    .bms-login-input-wrap input:-webkit-autofill,
+    .bms-login-input-wrap input:-webkit-autofill:hover,
+    .bms-login-input-wrap input:-webkit-autofill:focus {
+        -webkit-text-fill-color: #f2f8fc !important;
+        -webkit-box-shadow: 0 0 0 1000px #102b40 inset !important;
+        transition: background-color 9999s ease-in-out 0s;
+    }
+
+.bms-password-toggle {
+    flex: 0 0 auto;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: #a9c5d5;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+    .bms-password-toggle:hover {
+        color: #d9f1ff;
+    }
+
+.bms-login-submit {
+    width: 100%;
+    min-height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    border: 1px solid rgba(220, 242, 252, .55);
+    border-radius: 12px;
+    background: linear-gradient(110deg, #a9d9f2, #c0e6f7);
+    color: #102b40;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    cursor: pointer;
+    box-shadow: 0 9px 25px rgba(105, 174, 211, .15);
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+    .bms-login-submit:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+        box-shadow: 0 13px 30px rgba(105, 174, 211, .23);
+    }
+
+    .bms-login-submit:focus-visible,
+    .bms-password-toggle:focus-visible,
+    .bms-login-card a:focus-visible {
+        outline: 2px solid #c0e6f7;
+        outline-offset: 3px;
+    }
+
+.bms-login-arrow {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.bms-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 27px 0 17px;
+    color: #7894a6;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+    .bms-login-divider::before,
+    .bms-login-divider::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: rgba(186, 216, 235, .16);
+    }
+
+.bms-login-register {
+    margin: 0;
+    color: #a8bdca;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+    .bms-login-register a {
+        color: #b9e3f7;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+        .bms-login-register a:hover {
+            color: #e1f5ff;
+            text-decoration: underline;
+        }
+
+.bms-login-footer {
+    position: absolute;
+    right: 5.5%;
+    bottom: 25px;
+    left: 5.5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: #7894a6;
+    font-size: 10px;
+}
+
+    .bms-login-footer a {
+        color: #91aebe;
+        text-decoration: none;
+    }
+
+        .bms-login-footer a:hover {
+            color: #d8effb;
+        }
+
+@media (max-width: 600px) {
+    .bms-login-page {
+        min-height: 100svh;
+        padding: 105px 17px 85px;
+    }
+
+        .bms-login-page::after {
+            width: calc(100% - 20px);
+            height: calc(100% - 150px);
+            border-radius: 25px;
+        }
+
+    .bms-login-topbar {
+        top: 20px;
+        left: 20px;
+        right: 20px;
+    }
+
+    .bms-brand-mark {
+        width: 37px;
+        height: 37px;
+    }
+
+    .bms-brand-name {
+        font-size: 16px;
+    }
+
+    .bms-brand-caption {
+        font-size: 9px;
+    }
+
+    .bms-top-tagline {
+        max-width: 125px;
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .bms-login-card {
+        padding: 34px 24px 29px;
+        border-radius: 20px;
+    }
+
+    .bms-login-footer {
+        bottom: 17px;
+        gap: 13px;
+        flex-wrap: wrap;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 360px) {
+    .bms-login-card {
+        padding-right: 19px;
+        padding-left: 19px;
+    }
+
+    .bms-top-tagline {
+        max-width: 105px;
+        letter-spacing: .8px;
+    }
+}

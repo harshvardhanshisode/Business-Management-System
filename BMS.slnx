@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BMS.BLL/BMS.BLL.csproj" />
+  <Project Path="BMS.DAL/BMS.DAL.csproj" />
+  <Project Path="BMS.UI/BMS.UI.csproj" />
+</Solution>

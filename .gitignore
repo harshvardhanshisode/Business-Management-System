@@ -1,0 +1,27 @@
+
+# Build files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Local databases
+*.mdf
+*.ldf
+
+# Logs
+*.log
+
+# User-specific settings
+*.userosscache
+*.sln.docstates
+
+# Secrets and local configuration
+appsettings.Local.json
+
+# Local configuration
+**/appsettings.Local.json
+**/appsettings.Development.json

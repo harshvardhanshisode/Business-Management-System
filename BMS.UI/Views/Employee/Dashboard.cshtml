@@ -1,0 +1,622 @@
+﻿
+@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<div class="employee-dashboard">
+
+    <aside class="employee-sidebar">
+        <div class="employee-brand">
+            <span class="employee-brand-icon">B</span>
+            <div>
+                <strong>BMS.</strong>
+                <small>Employee Portal</small>
+            </div>
+        </div>
+
+        <div class="employee-nav-label">WORKSPACE</div>
+
+        <a href="#employee-overview" class="employee-nav active">
+            <span>▦</span> Dashboard
+        </a>
+
+        <a asp-controller="Employee"
+           asp-action="Profile"
+           class="employee-nav">
+            <span>♙</span> My Profile
+        </a>
+
+        <a asp-controller="Employee"
+           asp-action="MyTasks"
+           class="employee-nav">
+            <span>✓</span> My Tasks
+        </a>
+
+        <a asp-controller="Employee"
+           asp-action="MyAttendance"
+           class="employee-nav">
+            <span>◷</span> My Attendance
+        </a>
+
+        <div class="employee-sidebar-bottom">
+            <div class="employee-help">
+                <span>✦</span>
+                <strong>Stay Organized</strong>
+                <small>Manage your work from one place.</small>
+            </div>
+
+            <a asp-controller="Employee"
+               asp-action="Logout"
+               class="employee-logout">
+                <span>↪</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="employee-main">
+
+        <div class="employee-topbar">
+            <div>
+                <span class="employee-breadcrumb">Workspace / Dashboard</span>
+                <h2>Employee Dashboard</h2>
+            </div>
+
+            <div class="employee-topbar-right">
+                <span class="employee-online">
+                    <span></span> Online
+                </span>
+
+                <div class="employee-avatar">E</div>
+            </div>
+        </div>
+
+        <section class="employee-welcome" id="employee-overview">
+            <div>
+                <span class="employee-welcome-label">EMPLOYEE WORKSPACE</span>
+                <h1>Welcome, Employee!</h1>
+                <p>
+                    You are successfully logged in.
+                    Stay connected with your daily business activities.
+                </p>
+            </div>
+
+            <div class="employee-welcome-icon">✦</div>
+        </section>
+
+        <section class="employee-overview-grid">
+
+            <div class="employee-stat-card">
+                <div class="employee-stat-icon blue">♙</div>
+                <span>MY PROFILE</span>
+                <h3>Personal Details</h3>
+                <p>View your employee information.</p>
+                <a asp-controller="Employee" asp-action="Profile">View Profile →</a>
+            </div>
+
+            <div class="employee-stat-card">
+                <div class="employee-stat-icon cyan">✓</div>
+                <span>MY TASKS</span>
+                <h3>Task Workspace</h3>
+                <p>Manage your assigned tasks.</p>
+                <a asp-controller="Employee" asp-action="MyTasks">
+                    View Tasks →
+                </a>
+            </div>
+
+            <div class="employee-stat-card">
+                <div class="employee-stat-icon purple">◷</div>
+                <span>ACCOUNT STATUS</span>
+                <h3>Active Session</h3>
+                <p>Your employee account is logged in.</p>
+                <div class="employee-status-text">
+                    <span></span> Currently Active
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="employee-footer">
+            <span>BMS. Employee Portal</span>
+            <span>Business Management System © 2026</span>
+        </footer>
+
+    </main>
+</div>
+
+<style>
+    .employee-dashboard {
+        --emp-primary: #2563EB;
+        --emp-accent: #0EA5E9;
+        --emp-text: var(--text, #172033);
+        --emp-muted: var(--muted, #718096);
+        --emp-surface: var(--surface, #ffffff);
+        --emp-card: var(--card, #f8fafc);
+        --emp-border: var(--border, #e5eaf2);
+        --emp-shadow: var(--shadow, 0 8px 25px rgba(30,60,100,.06));
+
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        gap: 25px;
+        max-width: 1500px;
+        margin: 25px auto;
+        padding: 0 22px;
+        color: var(--emp-text);
+    }
+
+    .employee-sidebar {
+        min-height: 850px;
+        padding: 25px 17px;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--emp-border);
+        border-radius: 22px;
+        background: var(--emp-surface);
+        box-shadow: var(--emp-shadow);
+    }
+
+    .employee-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 5px 7px 30px;
+        border-bottom: 1px solid var(--emp-border);
+    }
+
+    .employee-brand-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: linear-gradient(135deg,#2563EB,#0EA5E9);
+        color: white;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .employee-brand strong,
+    .employee-brand small {
+        display: block;
+    }
+
+    .employee-brand strong {
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .employee-brand small {
+        color: var(--emp-muted);
+        font-size: 10px;
+    }
+
+    .employee-nav-label {
+        margin: 30px 10px 12px;
+        color: var(--emp-muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .employee-nav {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin: 4px 0;
+        padding: 13px;
+        border-radius: 11px;
+        color: var(--emp-muted);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .employee-nav span {
+        font-size: 18px;
+    }
+
+    .employee-nav:hover,
+    .employee-nav.active {
+        color: var(--emp-primary);
+        background: rgba(37,99,235,.09);
+    }
+
+    .employee-sidebar-bottom {
+        margin-top: auto;
+    }
+
+    .employee-help {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 17px;
+        border-radius: 14px;
+        background: rgba(37,99,235,.07);
+    }
+
+    .employee-help > span {
+        color: var(--emp-primary);
+        font-size: 22px;
+    }
+
+    .employee-help strong {
+        font-size: 12px;
+    }
+
+    .employee-help small {
+        color: var(--emp-muted);
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .employee-logout {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+        padding: 13px;
+        border-radius: 11px;
+        color: #dc3545;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .employee-logout:hover {
+        background: rgba(220,53,69,.08);
+        color: #dc3545;
+    }
+
+    .employee-main {
+        min-width: 0;
+        padding: 8px 0;
+    }
+
+    .employee-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .employee-breadcrumb {
+        color: var(--emp-muted);
+        font-size: 11px;
+    }
+
+    .employee-topbar h2 {
+        margin: 5px 0 0;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .employee-topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+    }
+
+    .employee-online {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--emp-muted);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .employee-online span,
+    .employee-status-text span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #16a34a;
+    }
+
+    .employee-avatar,
+    .employee-profile-avatar {
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#2563EB,#0EA5E9);
+        color: white;
+        font-weight: 800;
+    }
+
+    .employee-avatar {
+        width: 42px;
+        height: 42px;
+    }
+
+    .employee-welcome {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 32px;
+        border-radius: 20px;
+        color: white;
+        background: linear-gradient(115deg,#1D4ED8,#2563EB 55%,#0EA5E9);
+        box-shadow: 0 14px 35px rgba(37,99,235,.2);
+    }
+
+    .employee-welcome-label {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        opacity: .8;
+    }
+
+    .employee-welcome h1 {
+        margin: 12px 0 8px;
+        font-size: clamp(25px,3vw,35px);
+        font-weight: 800;
+    }
+
+    .employee-welcome p {
+        margin: 0;
+        font-size: 12px;
+        opacity: .85;
+    }
+
+    .employee-welcome-icon {
+        font-size: 85px;
+        opacity: .2;
+    }
+
+    .employee-overview-grid {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 16px;
+        margin: 23px 0;
+    }
+
+    .employee-stat-card,
+    .employee-content-card {
+        padding: 22px;
+        border: 1px solid var(--emp-border);
+        border-radius: 17px;
+        background: var(--emp-surface);
+        box-shadow: var(--emp-shadow);
+    }
+
+    .employee-stat-icon,
+    .employee-heading-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        font-size: 20px;
+    }
+
+    .employee-stat-icon.blue {
+        color: #2563EB;
+        background: rgba(37,99,235,.11);
+    }
+
+    .employee-stat-icon.cyan {
+        color: #0891B2;
+        background: rgba(8,145,178,.11);
+    }
+
+    .employee-stat-icon.purple {
+        color: #8B5CF6;
+        background: rgba(139,92,246,.11);
+    }
+
+    .employee-stat-card > span {
+        display: block;
+        margin-top: 19px;
+        color: var(--emp-muted);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .employee-stat-card h3 {
+        margin: 7px 0;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .employee-stat-card p {
+        min-height: 35px;
+        margin: 0;
+        color: var(--emp-muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .employee-stat-card > a {
+        display: inline-block;
+        margin-top: 15px;
+        color: var(--emp-primary);
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .employee-status-text {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 15px;
+        color: #16a34a;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .employee-content-card {
+        margin-bottom: 20px;
+        scroll-margin-top: 25px;
+    }
+
+    .employee-card-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 17px;
+        border-bottom: 1px solid var(--emp-border);
+    }
+
+    .employee-section-label {
+        color: var(--emp-primary);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+
+    .employee-card-heading h3 {
+        margin: 6px 0;
+        font-size: 19px;
+        font-weight: 800;
+    }
+
+    .employee-card-heading p {
+        margin: 0;
+        color: var(--emp-muted);
+        font-size: 11px;
+    }
+
+    .employee-heading-icon {
+        color: var(--emp-primary);
+        background: rgba(37,99,235,.09);
+    }
+
+    .employee-profile-content {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        padding-top: 22px;
+    }
+
+    .employee-profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    .employee-profile-content h4 {
+        margin: 0 0 5px;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .employee-profile-content p {
+        margin: 0 0 8px;
+        color: var(--emp-muted);
+        font-size: 11px;
+    }
+
+    .employee-profile-badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        color: #16a34a;
+        background: rgba(22,163,74,.1);
+        font-size: 9px;
+        font-weight: 800;
+    }
+
+    .employee-empty-state {
+        padding: 30px 10px 10px;
+        text-align: center;
+    }
+
+    .employee-empty-state > div {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        margin: auto;
+        border-radius: 14px;
+        color: var(--emp-primary);
+        background: rgba(37,99,235,.09);
+        font-size: 23px;
+    }
+
+    .employee-empty-state h4 {
+        margin: 14px 0 7px;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .employee-empty-state p {
+        max-width: 400px;
+        margin: auto;
+        color: var(--emp-muted);
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .employee-footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 15px 5px;
+        color: var(--emp-muted);
+        font-size: 10px;
+    }
+
+    @@media(max-width:1050px) {
+        .employee-dashboard {
+            grid-template-columns: 205px minmax(0,1fr);
+            gap: 15px;
+        }
+
+        .employee-overview-grid {
+            grid-template-columns: repeat(2,minmax(0,1fr));
+        }
+    }
+
+    @@media(max-width:750px) {
+        .employee-dashboard {
+            grid-template-columns: 1fr;
+            padding: 0 14px;
+        }
+
+        .employee-sidebar {
+            min-height: auto;
+            padding: 15px;
+        }
+
+        .employee-sidebar-bottom {
+            margin-top: 15px;
+        }
+
+        .employee-help {
+            display: none;
+        }
+
+        .employee-overview-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .employee-welcome {
+            padding: 25px;
+        }
+    }
+
+    @@media(max-width:450px) {
+        .employee-topbar h2 {
+            font-size: 19px;
+        }
+
+        .employee-welcome-icon {
+            display: none;
+        }
+
+        .employee-welcome h1 {
+            font-size: 25px;
+        }
+
+        .employee-footer {
+            flex-direction: column;
+        }
+    }
+</style>

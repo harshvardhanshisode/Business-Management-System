@@ -1,0 +1,95 @@
+﻿
+@{
+    ViewData["Title"] = "Employee Login";
+}
+
+<link rel="stylesheet" href="~/css/login.css" />
+
+<div class="bms-login-page">
+
+    <header class="bms-login-topbar">
+        <div class="bms-brand">
+            <div class="bms-brand-mark">B</div>
+            <div>
+                <h2 class="bms-brand-name">BMS</h2>
+                <p class="bms-brand-caption">Business Management System</p>
+            </div>
+        </div>
+        <div class="bms-top-tagline">Your work. One workspace.</div>
+    </header>
+
+    <main class="bms-login-card">
+        <span class="bms-login-eyebrow">EMPLOYEE PORTAL</span>
+        <h1 class="bms-login-title">Welcome back</h1>
+        <p class="bms-login-subtitle">Sign in to continue to your employee account.</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="bms-login-error" role="alert">@ViewBag.Error</div>
+        }
+
+        <form asp-controller="Employee" asp-action="Login" method="post">
+
+            <div class="bms-login-field">
+                <label for="employeeEmail">Email Address</label>
+                <div class="bms-login-input-wrap">
+                    <span class="bms-login-input-icon">✉</span>
+                    <input id="employeeEmail"
+                           type="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="username"
+                           required />
+                </div>
+            </div>
+
+            <div class="bms-login-field">
+                <label for="employeePassword">Password</label>
+                <div class="bms-login-input-wrap">
+                    <span class="bms-login-input-icon">◆</span>
+                    <input id="employeePassword"
+                           type="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required />
+                    <button type="button"
+                            class="bms-password-toggle"
+                            data-password-toggle="employeePassword"
+                            aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="bms-login-submit">
+                <span>Sign In</span>
+                <span class="bms-login-arrow">→</span>
+            </button>
+        </form>
+    </main>
+
+    <footer class="bms-login-footer">
+        <span>© 2026 BMS</span>
+        <span>Employee Access</span>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+    </footer>
+
+</div>
+
+<script>
+    document.querySelectorAll("[data-password-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const input = document.getElementById(button.dataset.passwordToggle);
+            const showPassword = input.type === "password";
+
+            input.type = showPassword ? "text" : "password";
+            button.textContent = showPassword ? "Hide" : "Show";
+            button.setAttribute(
+                "aria-label",
+                showPassword ? "Hide password" : "Show password"
+            );
+        });
+    });
+</script>

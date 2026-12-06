@@ -1,0 +1,55 @@
+﻿@model BMS.DAL.Models.Employee
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto" style="max-width:650px;">
+        <h2 class="mb-2">My Profile</h2>
+        <p class="text-muted">Your personal employee information</p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <hr />
+
+        <div class="mb-3">
+            <label class="form-label">Employee ID</label>
+            <input class="form-control" value="@Model.Id" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input class="form-control" value="@Model.Name" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" value="@Model.Email" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input class="form-control" value="@Model.Department" readonly />
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Salary</label>
+            <input class="form-control" value="@Model.Salary.ToString("0.00")" readonly />
+            <small class="text-muted">Salary can only be managed by Admin.</small>
+        </div>
+
+        <a asp-action="EditProfile" class="btn btn-primary">
+            Edit Profile
+        </a>
+
+        <a asp-action="Dashboard" class="btn btn-outline-secondary mt-2">
+            Back to Dashboard
+        </a>
+    </div>
+</div>

@@ -1,0 +1,276 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="hero-tag">
+            <span class="status-dot"></span>
+            BUSINESS MANAGEMENT SYSTEM
+        </span>
+
+        <h1>
+            Manage Your Business.<br />
+            <span>Smarter. Faster. Better.</span>
+        </h1>
+
+        <p>
+            One powerful platform to manage employees, customers,
+            products and orders — all in one place.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#portals" class="btn-main">
+                Explore Portals <span>→</span>
+            </a>
+            <a href="#features" class="btn-outline">
+                Discover Features
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <strong>01</strong>
+                <span>Centralized Platform</span>
+            </div>
+            <div>
+                <strong>02</strong>
+                <span>Easy Management</span>
+            </div>
+            <div>
+                <strong>03</strong>
+                <span>Smart Workflow</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-glow"></div>
+
+        <div class="dashboard-preview">
+            <div class="preview-top">
+                <div class="preview-brand">
+                    <span class="brand-symbol">B</span>
+                    <div>
+                        <strong>BMS Dashboard</strong>
+                        <small>Business overview</small>
+                    </div>
+                </div>
+                <span class="preview-live">● Live</span>
+            </div>
+
+            <div class="preview-welcome">
+                <small>WELCOME TO YOUR WORKSPACE</small>
+                <h3>Everything in control.</h3>
+                <p>Your business, organized in one place.</p>
+            </div>
+
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <span>👥</span>
+                    <small>Employees</small>
+                    <strong>Team</strong>
+                </div>
+                <div class="preview-card">
+                    <span>📦</span>
+                    <small>Products</small>
+                    <strong>Inventory</strong>
+                </div>
+                <div class="preview-card">
+                    <span>🛒</span>
+                    <small>Customers</small>
+                    <strong>Orders</strong>
+                </div>
+                <div class="preview-card">
+                    <span>📊</span>
+                    <small>Management</small>
+                    <strong>Reports</strong>
+                </div>
+            </div>
+
+            <div class="preview-bottom">
+                <span class="preview-line"></span>
+                <span>One platform. Multiple possibilities.</span>
+            </div>
+        </div>
+
+        <div class="floating-note note-one">
+            <span>✓</span> Organized Workflow
+        </div>
+        <div class="floating-note note-two">
+            <span>✦</span> Smart Management
+        </div>
+    </div>
+</section>
+
+<section class="portal-section" id="portals">
+    <div class="section-heading">
+        <span class="section-label">YOUR WORKSPACE</span>
+        <h2>Choose Your <span>Portal</span></h2>
+        <p>Access the workspace designed for your role.</p>
+    </div>
+
+    <div class="portal-grid">
+
+        <div class="portal-card admin-card">
+            <div class="portal-card-top">
+                <div class="portal-icon admin-icon">♜</div>
+                <span class="portal-number">01 / ADMIN</span>
+            </div>
+
+            <div class="portal-decoration admin-decoration">A</div>
+
+            <h3>Admin Control Center</h3>
+            <p>
+                Take control of your business operations.
+                Manage employees, customers, products and orders
+                from one central workspace.
+            </p>
+
+            <div class="portal-tags">
+                <span>Management</span>
+                <span>Control</span>
+                <span>Overview</span>
+            </div>
+
+            <a asp-controller="Admin"
+               asp-action="Login"
+               class="portal-link admin-link">
+                Enter Admin Portal <span>↗</span>
+            </a>
+        </div>
+
+        <div class="portal-card employee-card">
+            <div class="portal-card-top">
+                <div class="portal-icon employee-icon">▣</div>
+                <span class="portal-number">02 / EMPLOYEE</span>
+            </div>
+
+            <div class="portal-decoration employee-decoration">E</div>
+
+            <h3>Employee Workspace</h3>
+            <p>
+                Access your employee workspace and stay connected
+                with your organization's daily business activities.
+            </p>
+
+            <div class="portal-tags">
+                <span>Workspace</span>
+                <span>Activities</span>
+                <span>Profile</span>
+            </div>
+
+            <a asp-controller="Employee"
+               asp-action="Login"
+               class="portal-link employee-link">
+                Enter Employee Portal <span>↗</span>
+            </a>
+        </div>
+
+        <div class="portal-card customer-card">
+            <div class="portal-card-top">
+                <div class="portal-icon customer-icon">◇</div>
+                <span class="portal-number">03 / CUSTOMER</span>
+            </div>
+
+            <div class="portal-decoration customer-decoration">C</div>
+
+            <h3>Customer Experience</h3>
+            <p>
+                Explore available products, create your account
+                and manage your orders through your personal portal.
+            </p>
+
+            <div class="portal-tags">
+                <span>Products</span>
+                <span>Shopping</span>
+                <span>Orders</span>
+            </div>
+
+            <a asp-controller="Customer"
+               asp-action="Register"
+               class="portal-link customer-link">
+                Explore Customer Portal <span>↗</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="section-heading">
+        <span class="section-label">WHAT BMS OFFERS</span>
+        <h2>Everything You Need. <span>One Platform.</span></h2>
+        <p>Essential tools to keep your business organized and connected.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon">👥</div>
+            <h4>Employee Management</h4>
+            <p>Organize employee information and accounts.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">🤝</div>
+            <h4>Customer Management</h4>
+            <p>Maintain customer information and accounts.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">📦</div>
+            <h4>Product Management</h4>
+            <p>Manage products, prices and available stock.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">🛒</div>
+            <h4>Order Management</h4>
+            <p>Track and manage the order process.</p>
+        </div>
+    </div>
+</section>
+
+<section class="workflow-section" id="about">
+    <div class="workflow-content">
+        <span class="section-label">SIMPLE WORKFLOW</span>
+        <h2>Business Management, <span>Simplified.</span></h2>
+        <p>
+            BMS connects the important parts of your business
+            through a single, organized workflow.
+        </p>
+    </div>
+
+    <div class="workflow-steps">
+        <div class="workflow-step">
+            <span>01</span>
+            <strong>Customer</strong>
+            <small>Creates an account</small>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+            <span>02</span>
+            <strong>Products</strong>
+            <small>Explores products</small>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+            <span>03</span>
+            <strong>Orders</strong>
+            <small>Places an order</small>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+            <span>04</span>
+            <strong>Management</strong>
+            <small>Processes orders</small>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <span class="section-label">GET STARTED</span>
+    <h2>Your Business. <span>One Smart Platform.</span></h2>
+    <p>Choose your portal and get started with BMS today.</p>
+    <a href="#portals" class="btn-main">Choose Your Portal →</a>
+</section>
